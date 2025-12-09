@@ -1,0 +1,18 @@
+INSERT INTO coef(nom, coef, type_coef) VALUES
+('COEF_USAGE_DEFAULT', 1.0, 'USAGE'),
+('HABITATION', 1.0, 'USAGE'),
+('COMMERCE', 1.15, 'USAGE'),
+('BUREAU', 1.05, 'USAGE'),
+('STATIONNEMENT', 0.5, 'USAGE'),
+('PARKING', 0.5, 'USAGE'),
+('CAVE', 0.3, 'USAGE'),
+('TERRASSE', 0.4, 'USAGE'),
+('COEF_ETAGE_DEFAULT', 0.9, 'ETAGE'),
+('SS', 0.4, 'ETAGE'),
+('RDC', 1.0, 'ETAGE'),
+('R+1', 0.95, 'ETAGE'),
+('R+2', 0.9, 'ETAGE'),
+('R+3', 0.85, 'ETAGE'),
+('R+4', 0.8, 'ETAGE'),
+('TANTIEME', 0.8, 'TANTIEME')
+ON DUPLICATE KEY UPDATE coef=VALUES(coef);

@@ -4,40 +4,45 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 import com.opencsv.bean.CsvBindByName;
-import com.opencsv.bean.CsvBindByPosition;
 import com.opencsv.bean.CsvCustomBindByName;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import ma.servalog.copromanager.services.CoefConverter;
+import lombok.NoArgsConstructor;
+import ma.servalog.copromanager.services.EtageCoefConverter;
+import ma.servalog.copromanager.services.UsageCoefConverter;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Lot {
     @CsvBindByName(column = "LOT_ID")
-    @CsvBindByPosition(position = 0)
     private Long lotId;
 
-    @CsvBindByPosition(position = 1)
     @CsvBindByName(column = "BATIMENT")
     private String batiment;
 
-    @CsvBindByPosition(position = 2)
     @CsvBindByName(column = "ESCALIER")
     private String escalier;
 
-    @CsvBindByPosition(position = 3)
-    @CsvBindByName(column = "ETAGE")
-    @CsvCustomBindByName(converter = CoefConverter.class)
+    @CsvCustomBindByName(converter = EtageCoefConverter.class, column = "ETAGE")
     private Coef etageCoef;
 
-    @CsvBindByPosition(position = 4)
-    @CsvBindByName(column = "USAGE")
+    @CsvCustomBindByName(converter = UsageCoefConverter.class, column = "USAGE")
     private Coef usagCoef;
 
-    @CsvBindByPosition(position = 5)
     @CsvBindByName(column = "SURFACE")
     private BigDecimal surface;
+
+    private BigDecimal tantieme;
+
+    private BigDecimal percentage_tantieme;
+
+    private BigDecimal percentage_part_charge;
+
+    private BigDecimal charge_annuelle;
 
     public BigDecimal getSurfacePondere() {
         if (etageCoef == null) {

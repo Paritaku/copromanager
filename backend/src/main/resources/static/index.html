@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="importForm">
+        <div>
+            <label for="csv">Importer un fichier csv</label>
+            <input type="file" id="csv" accept=".csv, text/csv">
+        </div>
+        <div>
+            <label for="separator">Séparateur : </label>
+            <input type="text" name="separator" id="separator" maxlength="1" value=";" required>
+        </div>
+        <div>
+            <label for="charge">Montant des charges générales : </label>
+            <input type="number" name="charge" id="charge" value="50000" required>
+        </div>
+        <div>
+            <button type="submit">Importer</button>
+        </div>
+    </form>
+    <script>
+        const form = document.getElementById("importForm");
+        const csv = document.getElementById("csv");
+        const separator = document.getElementById("separator");
+        const charge = document.getElementById("charge");
+       
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            // if(csv.files.length === 0 || csv.files.length > 1) {
+            //     alert("Vous devez sélectionner un fichier à importer");
+            // };
+            const formData = new FormData();
+            formData.append("file", csv.files[0]);
+            formData.append("separator", separator.value);
+            formData.append("charge", charge.value)
+
+            try {
+                const response = await fetch("/import", {
+                    method: "POST",
+                    body: formData
+                });
+                if(response.status === 200) {
+                    const data = await response.json();
+                    console.log(data);
+                }
+            } catch (error) {
+                console.log(error);
+            }
+        })
+    </script>
+</body>
+</html>
